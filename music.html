@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minimal Play/Stop Button</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .audio-btn {
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      color: #222;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .audio-btn:hover {
+      opacity: 0.65;
+    }
+
+    .audio-btn:active {
+      transform: scale(0.92);
+    }
+
+    .audio-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    /* Slight optical centering for the play triangle */
+    .icon-play {
+      margin-left: 2px;
+    }
+
+    .icon-stop {
+      display: none;
+    }
+
+    .audio-btn.is-playing .icon-play {
+      display: none;
+    }
+
+    .audio-btn.is-playing .icon-stop {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="playStopBtn" class="audio-btn" type="button" aria-label="Play audio">
+    <!-- Play Icon -->
+    <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+      <polygon points="6,4 20,12 6,20"></polygon>
+    </svg>
+    <!-- Stop Icon (2 vertical lines) -->
+    <svg class="icon-stop" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="6" y="4" width="3.5" height="16" rx="1"></rect>
+      <rect x="14.5" y="4" width="3.5" height="16" rx="1"></rect>
+    </svg>
+  </button>
+
+  <audio id="audioPlayer" src="https://www.image2url.com/r2/default/audio/1797683889716-586696ca-c1ed-49cf-9d92-d45fbafd36d1.mp3" preload="metadata"></audio>
+
+  <script>
+    const btn = document.getElementById('playStopBtn');
+    const audio = document.getElementById('audioPlayer');
+
+    function setStoppedState() {
+      btn.classList.remove('is-playing');
+      btn.setAttribute('aria-label', 'Play audio');
+    }
+
+    btn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().then(() => {
+          btn.classList.add('is-playing');
+          btn.setAttribute('aria-label', 'Stop audio');
+        }).catch(err => console.error('Playback failed:', err));
+      } else {
+        audio.pause();
+        audio.currentTime = 0;
+        setStoppedState();
+      }
+    });
+
+    audio.addEventListener('ended', setStoppedState);
+  </script>
+
+</body>
+</html>
